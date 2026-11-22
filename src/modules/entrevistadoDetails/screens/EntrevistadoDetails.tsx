@@ -6,7 +6,7 @@ import {
 } from '@react-navigation/native';
 import { useEffect } from 'react';
 import { ScrollView } from 'react-native';
-import { ActivityIndicator } from 'react-native-paper';
+import { ActivityIndicator, Button } from 'react-native-paper';
 
 import Text from '../../../shared/components/text/Text';
 import { textTypes } from '../../../shared/components/text/textTypes';
@@ -195,7 +195,22 @@ const EntrevistadoDetails = () => {
 
           </BenfeitoriaSection>
         ))}
-      </EntrevistadoDetailContainer>
+
+        {!loadingBenfeitoria && benfeitoria.length > 0 && (
+            <Button
+              mode="contained"
+              onPress={() =>
+                navigation.navigate('NovaBenfeitoria', {
+                  entrevistado,
+                  imovel: imovelPresente,
+                })
+              }
+            >
+              Precisa adicionar outra benfeitoria?
+            </Button>
+        )}
+      
+        </EntrevistadoDetailContainer>
     </ScrollView>
   );
 };
