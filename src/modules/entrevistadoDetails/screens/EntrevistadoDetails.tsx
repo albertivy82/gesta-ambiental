@@ -5,8 +5,8 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import { useEffect } from 'react';
-import { ScrollView } from 'react-native';
-import { ActivityIndicator, Button } from 'react-native-paper';
+import { ScrollView, TouchableOpacity } from 'react-native';
+import { ActivityIndicator } from 'react-native-paper';
 
 import Text from '../../../shared/components/text/Text';
 import { textTypes } from '../../../shared/components/text/textTypes';
@@ -19,6 +19,8 @@ import { useImovel } from '../hooks/useImovel';
 import { EntrevistadoDetailContainer } from '../styles/EntrevistadoDetails.style';
 import EntrevistadoSection from '../ui-component/EntrevistadoSection';
 import FilhasBenfeitoria from '../ui-component/FilhasBenfeitoria';
+import { theme } from '../../../shared/themes/theme';
+import { Icon } from '../../../shared/components/icon/Icon';
 
 export interface EntrevistadoParam {
   entrevistado: EntrevistadoType;
@@ -197,17 +199,21 @@ const EntrevistadoDetails = () => {
         ))}
 
         {!loadingBenfeitoria && benfeitoria.length > 0 && (
-            <Button
-              mode="contained"
-              onPress={() =>
+            <TouchableOpacity
+              style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end'}}
+                onPress={() =>
                 navigation.navigate('NovaBenfeitoria', {
                   entrevistado,
                   imovel: imovelPresente,
                 })
               }
             >
-              Precisa adicionar outra benfeitoria?
-            </Button>
+              <Text type={textTypes.PARAGRAPH_LIGHT} color={theme.colors.greenTheme.green} margin="0px 0 0 0">
+              Precisa adicionar outra benfeitoria?... 
+              </Text>
+               <Icon size={10} name="plus" color={theme.colors.greenTheme.green} />
+              
+            </TouchableOpacity>
         )}
       
         </EntrevistadoDetailContainer>
