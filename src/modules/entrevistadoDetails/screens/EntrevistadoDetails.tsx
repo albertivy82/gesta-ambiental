@@ -5,7 +5,7 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import { useEffect } from 'react';
-import { ScrollView, TouchableOpacity } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { ActivityIndicator } from 'react-native-paper';
 
 import Text from '../../../shared/components/text/Text';
@@ -198,23 +198,43 @@ const EntrevistadoDetails = () => {
           </BenfeitoriaSection>
         ))}
 
-        {!loadingBenfeitoria && benfeitoria.length > 0 && (
-            <TouchableOpacity
-              style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end'}}
-                onPress={() =>
-                navigation.navigate('NovaBenfeitoria', {
-                  entrevistado,
-                  imovel: imovelPresente,
-                })
-              }
-            >
-              <Text type={textTypes.PARAGRAPH_LIGHT} color={theme.colors.greenTheme.green} margin="0px 0 0 0">
-              Precisa adicionar outra benfeitoria?... 
-              </Text>
-               <Icon size={10} name="plus" color={theme.colors.greenTheme.green} />
-              
-            </TouchableOpacity>
-        )}
+          {!loadingBenfeitoria && benfeitoria.length > 0 && (
+                  <TouchableOpacity
+                    accessibilityRole="button"
+                    onPress={() =>
+                      navigation.navigate('NovaBenfeitoria', {
+                        entrevistado,
+                        imovel: imovelPresente,
+                      })
+                    }
+                    style={{
+                      flexDirection: 'column',
+                      alignSelf: 'flex-end',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: 140,
+                      minHeight: 150,
+                      marginTop: 120,
+                      padding: 14,
+                      borderWidth: 3,
+                      borderRadius: 24,
+                      borderColor: theme.colors.greenTheme.green,
+                      backgroundColor: '#fff',
+                    }}
+                  >
+                    <Icon size={30} name="home2" color={theme.colors.greenTheme.green} />
+
+                    <View style={{ marginTop: 12 }}>
+                      <Text
+                        type={textTypes.PARAGRAPH_LIGHT}
+                        color={theme.colors.greenTheme.green}
+                        style={{ textAlign: 'center' }}
+                      >
+                        Se precisar adicionar OUTRA construção, clique aqui.
+                      </Text>
+                    </View>
+                  </TouchableOpacity>
+                )}
       
         </EntrevistadoDetailContainer>
     </ScrollView>

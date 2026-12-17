@@ -92,7 +92,7 @@ useEffect(() => {
                         flexShrink: 1,
                       }}
                     >
-                      ATENÇÃO: Verifique se há levantamentos pendentes sobre esta construção 👇
+                      ATENÇÃO: 👇 Verifique aqui se há levantamentos pendentes sobre ESTA construção 
                     </Text>
                   </View>
                 </View>
